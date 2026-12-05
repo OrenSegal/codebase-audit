@@ -1,0 +1,11 @@
+# Commands that prove work is done. Source: .github/workflows/ci.yml (jobs checks, plugin).
+# .claude/hooks/fast-gates.sh (copied from sous: hooks/fast-gates.sh) runs each `fast`
+# before git commit and git push. Keep each `fast` on one line: the hook reads only `^\s+fast:` lines.
+# CI has no install step for the Python job: the scripts use the standard library only.
+stacks:
+  python:
+    fast: python3 skills/audit/scripts/scan.py --check
+    verify: python3 -m unittest discover tests
+  plugin:
+    setup: npm install -g @anthropic-ai/claude-code
+    fast: claude plugin validate .

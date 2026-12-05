@@ -1,12 +1,21 @@
 # Working on codebase-audit
 
-Before committing a change to a skill, lens, pattern or script, all of these pass:
+CI (`.github/workflows/ci.yml`) runs the three commands below. `.brigade/config.yaml` holds the same commands. Change them there and here together. CI installs nothing for them except the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`).
+
+Run all gates before each commit and push. Do not merge while CI is red or running. Before committing a change to a skill, lens, pattern or script, all of these pass:
 
 ```bash
 python3 skills/audit/scripts/scan.py --check
 python3 -m unittest discover tests
 claude plugin validate .
 ```
+
+Each number in a doc, CHANGELOG or commit message must come from a file or a command run in the session.
+
+Reasons (measured 2026-12-05 with `gh api`):
+
+- Tests: 4 of the 5 failed runs in the last 30 CI runs were `unittest` failures. Three of them were pushes to `main` on 2026-11-12.
+- Merges: PRs #18, #19 and #20 merged while their checks still ran (3 of 17 merged PRs).
 
 After changing `SKILL.md`, a lens, the router, the finding format, `DELIVER.md` or `UNTANGLE.md`, also run the eval suite (about 5 minutes and $3 at `-j 3`):
 

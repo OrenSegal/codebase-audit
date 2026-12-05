@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin validate .)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git log)",
+      "Bash(git show *)",
+      "Bash(git show)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(npm install -g @anthropic-ai/claude-code)",
+      "Bash(python3 -m unittest discover tests)",
+      "Bash(python3 skills/audit/scripts/scan.py --check)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/fast-gates.sh",
+            "timeout": 180,
+            "statusMessage": "Running .brigade fast gates before commit/push"
+          }
+        ]
+      }
+    ]
+  }
+}
